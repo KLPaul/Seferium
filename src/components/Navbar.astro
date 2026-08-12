@@ -1,52 +1,99 @@
----
+<header
+  id="navbar"
+  class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+>
+  <nav
+    id="nav-content"
+    class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between text-white transition-colors duration-300"
+  >
+    <!-- Logo -->
+    <a href="/">
+      <img src="/SeferiumLogo2026.svg" alt="Seferium" class="h-12 w-auto" />
+    </a>
 
----
-
-<header id="navbar" class="bg-white  fixed w-full top-0 z-50 transition-transform duration-300">
-  <nav class="max-w-7xl  mx-auto flex justify-between items-center p-4">
-    <a href="/" class="inline-block motion-preset-slide-right motion-duration-[1.2s] motion-delay-[0.2s]">
-  <img 
-    src="/public/SeferiumLogo1.svg" 
-    alt="Seferium Logo" 
-    class="w-40 h-auto"
-  />
-</a>
-
-    <ul class="flex gap-10">
-      <li><a href="#inicio" class="hover:text-blue-600">Inicio</a></li>
-      <li><a href="#servicios" class="hover:text-blue-600">Servicios</a></li>
-      <li><a href="#portafolio" class="hover:text-blue-600">Portafolio</a></li>
-      <li><a href="#nosotros" class="hover:text-blue-600">Nosotros</a></li>
+    <ul
+      class="hidden md:flex items-center gap-10 font-medium text-sm uppercase tracking-wide text-white"
+    >
       <li>
-        <a href="#contacto" class="bg-[#1B1F3B] text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-          Contacto
+        <a
+          href="#inicio"
+          class="relative group hover:text-blue-400 transition-colors"
+        >
+          Inicio
+          <span
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"
+          ></span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="#servicios"
+          class="relative group hover:text-blue-400 transition-colors"
+        >
+          Servicios
+          <span
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"
+          ></span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="#portafolio"
+          class="relative group hover:text-blue-400 transition-colors"
+        >
+          Portafolio
+          <span
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"
+          ></span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="#nosotros"
+          class="relative group hover:text-blue-400 transition-colors"
+        >
+          Nosotros
+          <span
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"
+          ></span>
         </a>
       </li>
     </ul>
+
+    <!-- CTA -->
+    <a
+      href="#contacto"
+      class="bg-[#1B1F3B] text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-all"
+    >
+      Contacto
+    </a>
   </nav>
 </header>
 
 <script>
-  // Detectar scroll y ocultar/mostrar navbar
-  let lastScroll = 0;
   const navbar = document.getElementById("navbar");
+  const navContent = document.getElementById("nav-content");
+  const navLinks = document.querySelectorAll("#nav-content ul a");
 
   window.addEventListener("scroll", () => {
-    const currentScroll = window.pageYOffset;
+    if (window.scrollY > 50) {
+      navbar.classList.add("bg-white", "shadow-lg", "backdrop-blur-md");
+      navContent.classList.remove("text-white");
+      navContent.classList.add("text-black");
 
-    if (currentScroll <= 0) {
-      navbar.style.transform = "translateY(0)";
-      return;
-    }
-
-    if (currentScroll > lastScroll) {
-      // Desliza hacia abajo → oculta navbar
-      navbar.style.transform = "translateY(-100%)";
+      navLinks.forEach((link) => {
+        link.classList.remove("text-white");
+        link.classList.add("text-black");
+      });
     } else {
-      // Desliza hacia arriba → muestra navbar
-      navbar.style.transform = "translateY(0)";
-    }
+      navbar.classList.remove("bg-white", "shadow-lg", "backdrop-blur-md");
+      navContent.classList.remove("text-black");
+      navContent.classList.add("text-white");
 
-    lastScroll = currentScroll;
+      navLinks.forEach((link) => {
+        link.classList.remove("text-black");
+        link.classList.add("text-white");
+      });
+    }
   });
 </script>

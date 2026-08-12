@@ -1,0 +1,76 @@
+---
+import { Mail, Phone } from "lucide-astro";
+---
+
+<section id="conocenos" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-0">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+            <!-- Columna Izquierda -->
+            <div>
+                <p
+                    class="text-xs font-light tracking-[0.2em] text-slate-400 uppercase mb-10"
+                >
+                    DESARROLLO WEB · DISEÑO · AUTOMATIZACIÓN · AI
+                </p>
+
+                <h2 class="text-4xl font leading-tight tracking-normal mb-7">
+                    SEFERIUM
+                    <br />
+                    <span>ESTADIA DE VIDA</span>
+                </h2>
+
+                <div class="w-24 border-b-2 border-[#1B1F3B] mb-8"></div>
+
+                <div class="flex gap-4">
+                    <a
+                        href="mailto:contacto@seferium.com"
+                        class="w-11 h-11 flex items-center justify-center rounded-full border border-gray-300 hover:border-[#1B1F3B] hover:bg-gray-50 transition"
+                    >
+                        <Mail
+                            size={18}
+                            strokeWidth={1.5}
+                            className="text-gray-500 group-hover:text-[#1B1F3B] transition-colors"
+                        />
+                    </a>
+
+                    <a
+                        href="tel:+593999999999"
+                        class="w-11 h-11 flex items-center justify-center rounded-full border border-gray-300 hover:border-[#1B1F3B] hover:bg-gray-50 transition"
+                    >
+                        <Phone
+                            size={18}
+                            strokeWidth={1.5}
+                            className="text-gray-500 group-hover:text-[#1B1F3B] transition-colors"
+                        />
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha -->
+            <div>
+                <p
+                    class="text-gray-600 font-light leading-relaxed tracking-wide text-left mb-5"
+                >
+                    Seferium germina desde la incertidumbre, con el propósito de
+                    cerrar la brecha tecnológica que enfrentan las pequeñas y
+                    medianas empresas tradicionales.
+                </p>
+
+                <p
+                    class="text-gray-600 font-light leading-relaxed tracking-wid text-left mb-5"
+                >
+                    Creemos que la innovación no es exclusiva de las grandes
+                    empresas — cada negocio merece herramientas digitales que
+                    trabajan tan duro como sus dueños.
+                </p>
+
+                <a
+                    href="/nosotros"
+                    class="inline-flex items-center font-semibold text-primary hover:underline"
+                >
+                    Conoce más
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

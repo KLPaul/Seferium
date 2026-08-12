@@ -1,60 +1,104 @@
+---
+import { Monitor, Globe, Cpu, BarChart2, Lightbulb } from 'lucide-astro'
+
+const servicios = [
+    {
+        icono: Monitor,
+        titulo: "Desarrollo Web",
+        descripcion: "Diseñamos y desarrollamos sitios web modernos, rápidos y escalables que convierten visitantes en clientes, adaptados a la identidad de cada negocio.",
+    },
+    {
+        icono: Globe,
+        titulo: "Presencia Digital",
+        descripcion: "Integramos estrategias digitales que posicionan tu marca en el entorno online, ampliando tu alcance y generando nuevas oportunidades comerciales.",
+    },
+    {
+        icono: Cpu,
+        titulo: "Automatización de Procesos",
+        descripcion: "Identificamos tareas repetitivas en tu operación y las automatizamos con tecnología accesible, reduciendo costos y liberando tiempo para lo que importa.",
+    },
+    {
+        icono: BarChart2,
+        titulo: "Estrategia e Innovación",
+        descripcion: "Acompañamos a tu negocio en la definición de una hoja de ruta tecnológica clara, orientada a resultados medibles y crecimiento sostenido.",
+    },
+    {
+        icono: Lightbulb,
+        titulo: "Consultoría Tecnológica",
+        descripcion: "Asesoramos a emprendedores y PYMEs en la adopción de herramientas digitales que se adaptan a su presupuesto, sector y etapa de crecimiento.",
+    },
+]
+---
+
+<!-- SECCIÓN SERVICIOS -->
 <section id="servicios" class="py-20 bg-white">
-  <div class="max-w-6xl mx-auto text-center">
-    <h2 class="text-3xl font-semibold mb-14">Nuestros Servicios</h2>
+    <div class="max-w-6xl mx-auto px-6">
 
-    <div class="mt-10 flex flex-col gap-10 sm:flex-row sm:gap-6 justify-center">
-      <div
-        class="motion motion-preset-slide-left flex-1 rounded-2xl p-6 min-h-[220px] text-white shadow-lg motion-delay-[100ms] motion-ease-spring-bouncier"
-        style="background: linear-gradient(180deg, #F39379, #B34B70);"
-      >
-        <img
-          alt="icono desarrollo web"
-          class="-mt-16 mb-4 size-20 opacity-90 bg-blend-exclusion
-         motion-safe:transition-all motion-safe:duration-300
-         hover:motion-preset-expand"
-          src="/public/web.png"
-        />
+        <!-- ENCABEZADO DE SECCIÓN -->
+        <!-- Fiel al original: imagen de fondo oscura + título + subtítulo centrado -->
+        <div class="relative mb-16 rounded-sm overflow-hidden">
 
-        <h3 class="mb-2 text-2xl font-bold text-left">Desarrollo Web</h3>
-        <p class="text-sm opacity-90 text-left">
-          Creamos sitios web modernos, rápidos y optimizados, adaptados a la
-          identidad y objetivos de tu marca.
-        </p>
-      </div>
+            <img src="public/servicios.png" 
+            alt="Seferium serv"
+            class="absolute inset-0 w-full h-full object-cover object-center">
 
-      <div
-        class="motion motion-preset-slide-left flex-1 rounded-2xl p-6 text-white shadow-lg motion-delay-[1100ms] motion-ease-spring-bouncier"
-        style="background: linear-gradient(180deg, #02C1BD, #0B3147);"
-      >
-        <img
-          alt="icono aplicaciones móviles"
-          class="-mt-16 mb-4 size-20 opacity-90 bg-blend-exclusion motion-safe:transition-all motion-safe:duration-300
-         hover:motion-preset-expand"
-          src="/public/android.png"
-        />
-        <h3 class="mb-2 text-2xl font-bold text-left">Aplicaciones Móviles</h3>
-        <p class="text-sm opacity-90 text-left">
-          Creamos aplicaciones móviles a medida para Android e iOS, optimizadas para ofrecer el mejor rendimiento
-          y una experiencia de usuario excepcional.
-        </p>
-      </div>
+            <!-- Imagen de fondo con overlay oscuro -->
+            <div class="absolute inset-0 bg-[#1B1F3B] opacity-95"></div>
 
-      <div
-        class="motion motion-preset-slide-left flex-1 rounded-2xl p-6 text-white shadow-lg motion-delay-[1400ms] motion-ease-spring-bouncier"
-        style="background: linear-gradient(180deg, #D976FA, #54429A);"
-      >
-        <img
-          alt="icono sistemas a medida"
-          class="-mt-16 mb-4 size-20 opacity-90 bg-blend-exclusion motion-safe:transition-all motion-safe:duration-300
-         hover:motion-preset-expand"
-          src="/public/medida.png"
-        />
-        <h3 class="mb-2 text-2xl font-bold text-left">Sistemas a Medida</h3>
-        <p class="text-sm opacity-90 text-left">
-          Desarrollamos soluciones empresariales seguras, escalables y adaptadas
-          a las necesidades específicas de tu negocio.
-        </p>
-      </div>
+            <!-- Contenido sobre el fondo -->
+            <div class="relative px-12 py-14">
+                <p class="text-xs font-light tracking-[0.2em] text-white/50 uppercase mb-4">
+                    Lo que hacemos
+                </p>
+                <h2 class="text-4xl font-light tracking-tight text-white mb-4">
+                    Servicios
+                </h2>
+                <div class="w-16 border-b-2 border-[#ffffff] mb-6"></div>
+                <p class="text-white/70 font-light leading-relaxed max-w-xl">
+                    Seferium es un aliado estratégico que diseña e implementa
+                    soluciones tecnológicas accesibles para pequeñas y medianas
+                    empresas que quieren crecer en el entorno digital.
+                </p>
+            </div>
+        </div>
+
+        <!-- GRID DE SERVICIOS -->
+        <!-- 
+            El original muestra cada servicio con:
+            - Ícono SVG arriba
+            - Título en negrita
+            - Descripción en texto ligero
+            Distribuidos en una grilla de 1 col móvil / 2 col tablet / 3 col desktop
+        -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0">
+            {servicios.map((servicio) => (
+                <div class="group border border-gray-100 p-10 hover:border-[#1B1F3B] transition-colors duration-300 cursor-default">
+
+                    <!-- ÍCONO -->
+                    <div class="mb-6">
+                        <servicio.icono
+                            size={32}
+                            strokeWidth={1.2}
+                            color="#1B1F3B"
+                        />
+                    </div>
+
+                    <!-- TÍTULO DEL SERVICIO -->
+                    <h3 class="text-base font-semibold tracking-wide text-[#1B1F3B] uppercase mb-4">
+                        {servicio.titulo}
+                    </h3>
+
+                    <!-- LÍNEA DIVISORA — aparece solo en hover -->
+                    <div class="w-8 border-b-2 border-[#1B1F3B] mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                    <!-- DESCRIPCIÓN -->
+                    <p class="text-gray-500 font-light leading-relaxed text-sm">
+                        {servicio.descripcion}
+                    </p>
+
+                </div>
+            ))}
+        </div>
+
     </div>
-  </div>
 </section>
