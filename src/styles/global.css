@@ -8,4 +8,8 @@
     svg {
         stroke: #1B1F3B;
     }
+
+    #servicios svg {
+        stroke: #ffffff;
+    }
 }

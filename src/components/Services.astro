@@ -30,75 +30,100 @@ const servicios = [
 ]
 ---
 
-<!-- SECCIÓN SERVICIOS -->
-<section id="servicios" class="py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-6">
+<section id="servicios" class="relative py-20 overflow-hidden">
 
-        <!-- ENCABEZADO DE SECCIÓN -->
-        <!-- Fiel al original: imagen de fondo oscura + título + subtítulo centrado -->
-        <div class="relative mb-16 rounded-sm overflow-hidden">
+    <!-- IMAGEN DE FONDO DE TODA LA SECCIÓN -->
+    <img
+        src="/servicios.png"
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover object-center"
+    />
 
-            <img src="public/servicios.png" 
-            alt="Seferium serv"
-            class="absolute inset-0 w-full h-full object-cover object-center">
+    <!-- OVERLAY -->
+    <div class="absolute inset-0 bg-[#1B1F3B]/95"></div>
 
-            <!-- Imagen de fondo con overlay oscuro -->
-            <div class="absolute inset-0 bg-[#1B1F3B] opacity-95"></div>
 
-            <!-- Contenido sobre el fondo -->
-            <div class="relative px-12 py-14">
-                <p class="text-xs font-light tracking-[0.2em] text-white/50 uppercase mb-4">
-                    Lo que hacemos
-                </p>
-                <h2 class="text-4xl font-light tracking-tight text-white mb-4">
-                    Servicios
-                </h2>
-                <div class="w-16 border-b-2 border-[#ffffff] mb-6"></div>
-                <p class="text-white/70 font-light leading-relaxed max-w-xl">
-                    Seferium es un aliado estratégico que diseña e implementa
-                    soluciones tecnológicas accesibles para pequeñas y medianas
-                    empresas que quieren crecer en el entorno digital.
-                </p>
-            </div>
+    <!-- CONTENIDO -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+
+
+        <!-- ENCABEZADO -->
+        <div class="mb-12">
+
+            <p class="text-xs font-light tracking-[0.2em] text-white/50 uppercase mb-4">
+                Lo que hacemos
+            </p>
+
+            <h2 class="text-4xl md:text-5xl font-light tracking-tight text-white mb-4">
+                Servicios
+            </h2>
+
+            <div class="w-16 border-b-2 border-white mb-6"></div>
+
+            <p class="text-white/70 font-light leading-relaxed max-w-xl">
+                Seferium es un aliado estratégico que diseña e implementa
+                soluciones tecnológicas accesibles para pequeñas y medianas
+                empresas que quieren crecer en el entorno digital.
+            </p>
+
         </div>
 
-        <!-- GRID DE SERVICIOS -->
-        <!-- 
-            El original muestra cada servicio con:
-            - Ícono SVG arriba
-            - Título en negrita
-            - Descripción en texto ligero
-            Distribuidos en una grilla de 1 col móvil / 2 col tablet / 3 col desktop
-        -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0">
-            {servicios.map((servicio) => (
-                <div class="group border border-gray-100 p-10 hover:border-[#1B1F3B] transition-colors duration-300 cursor-default">
 
-                    <!-- ÍCONO -->
-                    <div class="mb-6">
+        <!-- GRID DE SERVICIOS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+
+            {servicios.map((servicio) => (
+
+                <div
+                    class="group min-h-[300px] border border-white/10 p-8 md:p-10
+                           hover:bg-white/[0.05] hover:border-white/40
+                           transition-all duration-300"
+                >
+
+                    <!-- ICONO -->
+                    <div class="mb-7">
+
                         <servicio.icono
-                            size={32}
+                            size={34}
                             strokeWidth={1.2}
-                            color="#1B1F3B"
+                            
                         />
+
                     </div>
 
-                    <!-- TÍTULO DEL SERVICIO -->
-                    <h3 class="text-base font-semibold tracking-wide text-[#1B1F3B] uppercase mb-4">
+
+                    <!-- TITULO -->
+                    <h3 class="text-base font-semibold tracking-wide text-white uppercase mb-4">
                         {servicio.titulo}
                     </h3>
 
-                    <!-- LÍNEA DIVISORA — aparece solo en hover -->
-                    <div class="w-8 border-b-2 border-[#1B1F3B] mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-                    <!-- DESCRIPCIÓN -->
-                    <p class="text-gray-500 font-light leading-relaxed text-sm">
+                    <!-- LINEA -->
+                    <div
+                        class="w-8 border-b-2 border-white mb-5
+                               opacity-50
+                               group-hover:opacity-100
+                               group-hover:w-12
+                               transition-all duration-300"
+                    ></div>
+
+
+                    <!-- DESCRIPCION -->
+                    <p
+                        class="text-white/60 font-light leading-relaxed text-sm
+                               group-hover:text-white/80
+                               transition-colors duration-300"
+                    >
                         {servicio.descripcion}
                     </p>
 
                 </div>
+
             ))}
+
         </div>
 
     </div>
+
 </section>

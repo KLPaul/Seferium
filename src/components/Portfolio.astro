@@ -1,0 +1,130 @@
+---
+const proyectos = [
+    {
+        imagen: "/portfolio/Ledian-Banner.jpg",
+        categoria: "Desarrollo Web & UI/UX",
+        titulo: "Ledian Theme",
+        descripcion: "Diseño y desarrollo de Ledian-Theme para una PYME artesanal, aumentando sus ventas en un 40% en los primeros 3 meses.",
+    },
+    {
+        imagen: "/portfolio/Medican1.jpg",
+        categoria: "Automatización",
+        titulo: "Medican Veterinaria",
+        descripcion: "Automatización del flujo de pedidos y facturación para una empresa veterinaria, eliminando procesos manuales.",
+    },
+    {
+        imagen: "/portfolio/Portafolio-digital.jpg",
+        categoria: "Presencia Digital",
+        titulo: "Estrategia Digital 360°",
+        descripcion: "Posicionamiento online completo para KlPaul, integrando web, redes sociales y Google Ads.",
+    },
+    {
+        imagen: "/portfolio/Giga-Factum.png",
+        categoria: "Consultoría",
+        titulo: "FACTUM GIGACOMPUTERS",
+        descripcion: "Hoja de ruta de diseño para una empresa familiar de Tecnología con 15 años en el mercado.",
+    },
+    {
+        imagen: "/portfolio/landing.jpg",
+        categoria: "Desarrollo Web",
+        titulo: "Landing Page de Alto Impacto",
+        descripcion: "Página de conversión para lanzamiento de producto, logrando 300 leads en la primera semana.",
+    },
+    {
+        imagen: "/portfolio/crm.jpg",
+        categoria: "Automatización",
+        titulo: "Implementación de CRM",
+        descripcion: "Integración de CRM personalizado para un equipo comercial de 10 personas, centralizando su gestión de clientes.",
+    },
+    {
+        imagen: "/portfolio/ecommerce.jpg",
+        categoria: "Desarrollo Web",
+        titulo: "Portal Corporativo",
+        descripcion: "Sitio institucional moderno para empresa de servicios financieros, con panel de administración propio.",
+    },
+    {
+        imagen: "/portfolio/estrategia.jpg",
+        categoria: "Estrategia",
+        titulo: "Plan de Innovación Tecnológica",
+        descripcion: "Diagnóstico y planificación tecnológica para cadena de restaurantes con 5 sucursales.",
+    },
+    {
+        imagen: "/portfolio/app.jpg",
+        categoria: "Desarrollo Web",
+        titulo: "Aplicación Web Interna",
+        descripcion: "Herramienta de gestión de inventario en tiempo real para empresa logística de la región.",
+    },
+]
+---
+
+<section id="portafolio" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+
+        <!-- ENCABEZADO -->
+        <div class="mb-12">
+            <p class="text-xs font-light tracking-[0.2em] text-slate-400 uppercase mb-4">
+                Nuestro trabajo
+            </p>
+            <h2 class="text-4xl font-light tracking-tight text-[#1B1F3B] mb-4">
+                PORTAFOLIO
+            </h2>
+            <div class="w-16 border-b-2 border-[#1B1F3B]"></div>
+        </div>
+
+        <!-- SUBTÍTULO -->
+        <p class="text-gray-500 font-light leading-relaxed text-sm max-w-2xl mb-16">
+            Ayudamos a conectar tu negocio con el mundo digital, sin importar
+            su tamaño o sector. Cada proyecto es una solución personalizada
+            orientada a resultados reales.
+        </p>
+
+        <!-- GRID DE PROYECTOS -->
+        <!-- 
+            Igual al original: 3 columnas en desktop, 2 en tablet, 1 en móvil.
+            Cada card tiene imagen que cubre el espacio + overlay en hover + texto debajo.
+        -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-gray-100">
+            {proyectos.map((proyecto) => (
+                <div class="group border-r border-b border-gray-100 overflow-hidden cursor-pointer">
+
+                    <!-- IMAGEN CON OVERLAY EN HOVER -->
+                    <div class="relative overflow-hidden h-56">
+                        <img
+                            src={proyecto.imagen}
+                            alt={proyecto.titulo}
+                            class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <!-- Overlay oscuro que aparece en hover -->
+                        <div class="absolute inset-0 bg-[#1B1F3B] opacity-0 group-hover:opacity-70 transition-opacity duration-300"></div>
+
+                        <!-- Categoría sobre la imagen, visible en hover -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-xs font-semibold tracking-[0.2em] text-[#ffffff] uppercase">
+                                {proyecto.categoria}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- CONTENIDO DEBAJO DE LA IMAGEN -->
+                    <div class="p-8">
+
+                        <!-- Línea roja -->
+                        <div class="w-8 border-b-2 border-[#1B1F3B] mb-4"></div>
+
+                        <!-- Título del proyecto -->
+                        <h3 class="text-sm font-semibold tracking-wide text-[#1B1F3B] uppercase mb-3 leading-snug">
+                            {proyecto.titulo}
+                        </h3>
+
+                        <!-- Descripción -->
+                        <p class="text-gray-500 font-light leading-relaxed text-sm">
+                            {proyecto.descripcion}
+                        </p>
+
+                    </div>
+                </div>
+            ))}
+        </div>
+
+    </div>
+</section>
