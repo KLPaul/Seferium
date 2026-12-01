@@ -4,62 +4,70 @@ const proyectos = [
         imagen: "/portfolio/Ledian-Banner.jpg",
         categoria: "Desarrollo Web & UI/UX",
         titulo: "Ledian Theme",
-        descripcion: "Diseño y desarrollo de Ledian-Theme para una PYME artesanal, aumentando sus ventas en un 40% en los primeros 3 meses.",
+        descripcion:
+            "Diseño y desarrollo de Ledian-Theme para una PYME artesanal, aumentando sus ventas en un 40% en los primeros 3 meses.",
     },
     {
         imagen: "/portfolio/Medican1.jpg",
         categoria: "Automatización",
         titulo: "Medican Veterinaria",
-        descripcion: "Automatización del flujo de pedidos y facturación para una empresa veterinaria, eliminando procesos manuales.",
+        descripcion:
+            "Automatización del flujo de pedidos y facturación para una empresa veterinaria, eliminando procesos manuales.",
     },
     {
         imagen: "/portfolio/Portafolio-digital.jpg",
         categoria: "Presencia Digital",
         titulo: "Estrategia Digital 360°",
-        descripcion: "Posicionamiento online completo para KlPaul, integrando web, redes sociales y Google Ads.",
+        descripcion:
+            "Posicionamiento online completo para KlPaul, integrando web, redes sociales y Google Ads.",
     },
     {
         imagen: "/portfolio/Giga-Factum.png",
         categoria: "Consultoría",
         titulo: "FACTUM GIGACOMPUTERS",
-        descripcion: "Hoja de ruta de diseño para una empresa familiar de Tecnología con 15 años en el mercado.",
+        descripcion:
+            "Hoja de ruta de diseño para una empresa familiar de Tecnología con 15 años en el mercado.",
     },
     {
-        imagen: "/portfolio/landing.jpg",
+        imagen: "/portfolio/Edesa-landing.jpg",
         categoria: "Desarrollo Web",
-        titulo: "Landing Page de Alto Impacto",
-        descripcion: "Página de conversión para lanzamiento de producto, logrando 300 leads en la primera semana.",
+        titulo: "Landing Page Edesa",
+        descripcion:
+            "Página de conversión para lanzamiento de producto, logrando 300 leads en la primera semana.",
     },
     {
-        imagen: "/portfolio/crm.jpg",
+        imagen: "/portfolio/Sasec-Lms.jpg",
         categoria: "Automatización",
-        titulo: "Implementación de CRM",
-        descripcion: "Integración de CRM personalizado para un equipo comercial de 10 personas, centralizando su gestión de clientes.",
+        titulo: "Implementación de LMS",
+        descripcion:
+            "Integración de LMS personalizado para un equipo de alto rendimiento de 10 personas, centralizando su gestión de progreso fisico.",
     },
     {
-        imagen: "/portfolio/ecommerce.jpg",
+        imagen: "/portfolio/Proximamente.jpeg",
         categoria: "Desarrollo Web",
         titulo: "Portal Corporativo",
-        descripcion: "Sitio institucional moderno para empresa de servicios financieros, con panel de administración propio.",
+        descripcion:
+            "Sitio institucional moderno para empresa de servicios financieros, con panel de administración propio.",
     },
     {
-        imagen: "/portfolio/estrategia.jpg",
+        imagen: "/portfolio/Proximamente.jpeg",
         categoria: "Estrategia",
         titulo: "Plan de Innovación Tecnológica",
-        descripcion: "Diagnóstico y planificación tecnológica para cadena de restaurantes con 5 sucursales.",
+        descripcion:
+            "Diagnóstico y planificación tecnológica para cadena de restaurantes con 5 sucursales.",
     },
     {
-        imagen: "/portfolio/app.jpg",
+        imagen: "/portfolio/Proximamente.jpeg",
         categoria: "Desarrollo Web",
         titulo: "Aplicación Web Interna",
-        descripcion: "Herramienta de gestión de inventario en tiempo real para empresa logística de la región.",
+        descripcion:
+            "Herramienta de gestión de inventario en tiempo real para empresa logística de la región.",
     },
-]
+];
 ---
 
 <section id="portafolio" class="py-20 bg-white">
     <div class="max-w-6xl mx-auto px-6">
-
         <!-- ENCABEZADO -->
         <div class="mb-12">
             <p class="text-xs font-light tracking-[0.2em] text-slate-400 uppercase mb-4">
@@ -73,8 +81,8 @@ const proyectos = [
 
         <!-- SUBTÍTULO -->
         <p class="text-gray-500 font-light leading-relaxed text-sm max-w-2xl mb-16">
-            Ayudamos a conectar tu negocio con el mundo digital, sin importar
-            su tamaño o sector. Cada proyecto es una solución personalizada
+            Ayudamos a conectar tu negocio con el mundo digital, sin importar su
+            tamaño o sector. Cada proyecto es una solución personalizada
             orientada a resultados reales.
         </p>
 
@@ -86,7 +94,6 @@ const proyectos = [
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-gray-100">
             {proyectos.map((proyecto) => (
                 <div class="group border-r border-b border-gray-100 overflow-hidden cursor-pointer">
-
                     <!-- IMAGEN CON OVERLAY EN HOVER -->
                     <div class="relative overflow-hidden h-56">
                         <img
@@ -107,7 +114,6 @@ const proyectos = [
 
                     <!-- CONTENIDO DEBAJO DE LA IMAGEN -->
                     <div class="p-8">
-
                         <!-- Línea roja -->
                         <div class="w-8 border-b-2 border-[#1B1F3B] mb-4"></div>
 
@@ -120,11 +126,9 @@ const proyectos = [
                         <p class="text-gray-500 font-light leading-relaxed text-sm">
                             {proyecto.descripcion}
                         </p>
-
                     </div>
                 </div>
             ))}
         </div>
-
     </div>
 </section>
