@@ -1,89 +1,109 @@
 <header
   id="navbar"
-  class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300"
 >
   <nav
     id="nav-content"
-    class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between text-white transition-colors duration-300"
+    class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 text-white transition-colors duration-300 sm:px-6 lg:px-8"
+    aria-label="Navegación principal"
   >
-    <!-- Logo -->
-    <a href="/">
-      <img src="/SeferiumLogo2026.svg" alt="Seferium" class="h-12 w-auto" />
+    <a href="/" class="shrink-0" aria-label="Seferium, inicio">
+      <img src="/SeferiumLogo2026.svg" alt="Seferium" class="h-9 w-auto sm:h-11" />
     </a>
 
-    <ul class="hidden md:flex items-center gap-10 font-medium text-sm uppercase tracking-wide text-white">
-      <li>
-        <a
-          href="#inicio"
-          class="relative group hover:text-blue-400 transition-colors"
-        >
-          Inicio
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-        </a>
-      </li>
-      <li>
-        <a
-          href="#servicios"
-          class="relative group hover:text-blue-400 transition-colors"
-        >
-          Servicios
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-        </a>
-      </li>
-      <li>
-        <a
-          href="#portafolio"
-          class="relative group hover:text-blue-400 transition-colors"
-        >
-          Portafolio
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-        </a>
-      </li>
-      <li>
-        <a
-          href="nosotros"
-          class="relative group hover:text-blue-400 transition-colors"
-        >
-          Nosotros
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-        </a>
-      </li>
+    <ul class="hidden items-center gap-7 font-medium text-xs uppercase tracking-wide md:flex lg:gap-10 lg:text-sm">
+      <li><a href="/#inicio" class="nav-link">Inicio</a></li>
+      <li><a href="/#servicios" class="nav-link">Servicios</a></li>
+      <li><a href="/#portafolio" class="nav-link">Portafolio</a></li>
+      <li><a href="/nosotros" class="nav-link">Nosotros</a></li>
     </ul>
 
-    <!-- CTA -->
     <a
-      href="#contacto"
-      class="bg-[#1B1F3B] text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-all"
+      href="/#contacto"
+      class="hidden rounded-lg bg-[#1B1F3B] px-5 py-3 text-sm text-white transition hover:bg-blue-700 md:inline-flex"
+    >Contacto</a>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/30 text-white transition hover:bg-white/10 md:hidden"
+      aria-label="Abrir menú"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
     >
-      Contacto
-    </a>
+      <svg id="menu-open-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg id="menu-close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
   </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-4 text-[#1B1F3B] shadow-xl md:hidden">
+    <ul class="mx-auto flex max-w-7xl flex-col gap-1 text-sm font-semibold uppercase tracking-wide">
+      <li><a class="mobile-nav-link" href="/#inicio">Inicio</a></li>
+      <li><a class="mobile-nav-link" href="/#servicios">Servicios</a></li>
+      <li><a class="mobile-nav-link" href="/#portafolio">Portafolio</a></li>
+      <li><a class="mobile-nav-link" href="/nosotros">Nosotros</a></li>
+      <li class="pt-2"><a class="inline-flex w-full items-center justify-center rounded-lg bg-[#1B1F3B] px-5 py-3 text-white" href="/#contacto">Contacto</a></li>
+    </ul>
+  </div>
 </header>
+
+<style>
+  .nav-link { position: relative; display: inline-block; padding: .5rem 0; transition: color .2s ease; }
+  .nav-link::after { position: absolute; right: 50%; bottom: 0; left: 50%; height: 2px; background: #60a5fa; content: ''; transition: left .25s ease, right .25s ease; }
+  .nav-link:hover { color: #60a5fa; }
+  .nav-link:hover::after { right: 0; left: 0; }
+  .mobile-nav-link { display: block; border-radius: .5rem; padding: .85rem .75rem; }
+  .mobile-nav-link:hover { background: #f1f5f9; }
+</style>
 
 <script>
   const navbar = document.getElementById("navbar");
   const navContent = document.getElementById("nav-content");
-  const navLinks = document.querySelectorAll("#nav-content ul a");
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const openIcon = document.getElementById("menu-open-icon");
+  const closeIcon = document.getElementById("menu-close-icon");
 
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add("bg-white", "shadow-lg", "backdrop-blur-md");
-      navContent.classList.remove("text-white");
-      navContent.classList.add("text-black");
+  const closeMenu = () => {
+    mobileMenu?.classList.add("hidden");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    menuToggle?.setAttribute("aria-label", "Abrir menú");
+    openIcon?.classList.remove("hidden");
+    closeIcon?.classList.add("hidden");
+  };
 
-      navLinks.forEach((link) => {
-        link.classList.remove("text-white");
-        link.classList.add("text-black");
-      });
-    } else {
-      navbar.classList.remove("bg-white", "shadow-lg", "backdrop-blur-md");
-      navContent.classList.remove("text-black");
-      navContent.classList.add("text-white");
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    mobileMenu?.classList.toggle("hidden", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+    openIcon?.classList.toggle("hidden", !isOpen);
+    closeIcon?.classList.toggle("hidden", isOpen);
+  });
 
-      navLinks.forEach((link) => {
-        link.classList.remove("text-black");
-        link.classList.add("text-white");
-      });
-    }
+  mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+  const updateNavbar = () => {
+    const scrolled = window.scrollY > 30;
+    navbar?.classList.toggle("bg-white", scrolled);
+    navbar?.classList.toggle("shadow-lg", scrolled);
+    navbar?.classList.toggle("backdrop-blur-md", scrolled);
+    navbar?.classList.toggle("border-slate-200", scrolled);
+    navContent?.classList.toggle("text-white", !scrolled);
+    navContent?.classList.toggle("text-[#1B1F3B]", scrolled);
+    menuToggle?.classList.toggle("text-white", !scrolled);
+    menuToggle?.classList.toggle("text-[#1B1F3B]", scrolled);
+    menuToggle?.classList.toggle("border-white/30", !scrolled);
+    menuToggle?.classList.toggle("border-[#1B1F3B]/30", scrolled);
+  };
+
+  updateNavbar();
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768) closeMenu();
   });
 </script>

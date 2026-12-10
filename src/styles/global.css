@@ -2,14 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600&display=swap');
+:root {
+  color-scheme: light;
+  font-family: "Lato", ui-sans-serif, system-ui, Arial, sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+html, body {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+img, svg, video { max-width: 100%; }
+
+button, input, textarea, select { font: inherit; }
+
+section[id] { scroll-margin-top: 5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 @layer base {
-    svg {
-        stroke: #1B1F3B;
-    }
-
-    #servicios svg {
-        stroke: #ffffff;
-    }
+  svg { stroke: #1B1F3B; }
+  #servicios svg { stroke: #ffffff; }
 }

@@ -1,68 +1,52 @@
-<!-- ACERCA DE LA EMPRESA -->
-<section id="nosotros" class="bg-[#1B1F3B] py-16">
-    <div class="max-w-6xl mx-auto px-6">
-        <!-- TÍTULO -->
-        <h2 class="text-4xl md:text-5xl font-light tracking-tight text-white text-center mb-12 uppercase">
-            Acerca de la empresa
-        </h2>
+---
+import BaseLayout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+---
 
-        <div class="grid lg:grid-cols-[400px_1fr] gap-10 items-start">
-            <!-- COLUMNA IZQUIERDA: foto + nombre -->
-            <div>
-                <img
-                    src="/portfolio/CeoF.png"
-                    alt="Fundador de Seferium"
-                    class="w-full h-[480px] object-cover object-top"
-                />
-                <p class="text-white font-light text-center mt-4">
-                    Klever Paul Guaicha
-                </p>
-                <p class="text-white/50 text-xs tracking-[0.2em] uppercase text-center mt-1">
-                    Fundador &amp; CEO
-                </p>
-            </div>
+<BaseLayout title="Nosotros | Seferium" description="Conoce la visión y el equipo detrás de Seferium.">
+  <Navbar />
+  <section id="nosotros" class="min-h-screen bg-[#1B1F3B] px-5 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32">
+    <div class="mx-auto max-w-6xl">
+      <h1 class="mb-10 text-center text-3xl font-light uppercase tracking-tight text-white sm:mb-12 sm:text-4xl md:text-5xl">
+        Acerca de la empresa
+      </h1>
 
-            <!-- COLUMNA DERECHA: texto -->
-            <div class="text-white/80 font-light leading-relaxed">
-                <p class="mb-6">
-                    Los emprendedores, tanto negocios tradicionales como nuevos
-                    proyectos, no dejan de buscar herramientas relevantes para
-                    desarrollar su empresa.
-                    <strong class="font-semibold text-white">
-                        Ampliar su presencia digital
-                    </strong>
-                    es una de las perspectivas de crecimiento mas solidas. Al
-                    ofrecer tu negocio en el entorno online, tienes la
-                    oportunidad de demostrar un producto o servicio competitivo
-                    y de calidad ante una audiencia mucho mayor.
-                </p>
-
-                <p class="mb-6">
-                    Hoy, cualquier negocio que quiera crecer debe ser
-                    comprensible y accesible para sus clientes en el mundo
-                    digital. Esto significa que el trabajo tecnologico debe
-                    adaptarse al formato y a las necesidades reales de cada
-                    empresa, sin complicaciones.
-                </p>
-
-                <p class="mb-6">
-                    Una ventaja importante al construir una nueva alianza es
-                    <strong class="font-semibold text-white">
-                        contar con un portafolio completo de herramientas
-                    </strong>
-                    , experiencia en el area y una comunicacion cercana, lo que
-                    facilita el trabajo para ambas partes.
-                </p>
-
-                <p>
-                    Componentes importantes para construir una hoja de ruta
-                    digital son:
-                    <strong class="font-semibold text-white">
-                        recursos financieros y humanos adecuados, ademas de
-                        herramientas para automatizar y escalar la operacion.
-                    </strong>
-                </p>
-            </div>
+      <div class="grid items-start gap-8 md:grid-cols-[minmax(240px,360px)_1fr] md:gap-10 lg:gap-14">
+        <div class="mx-auto w-full max-w-sm md:mx-0">
+          <img
+            src="/portfolio/CeoF.png"
+            alt="Fundador de Seferium"
+            class="aspect-[4/5] w-full rounded-sm object-cover object-top"
+          />
+          <p class="mt-4 text-center font-light text-white">Klever Paul Guaicha</p>
+          <p class="mt-1 text-center text-xs uppercase tracking-[0.2em] text-white/50">Fundador &amp; CEO</p>
         </div>
+
+        <div class="space-y-6 text-sm font-light leading-8 text-white/80 sm:text-base">
+          <p>
+            Los emprendedores, tanto negocios tradicionales como nuevos proyectos, no dejan de buscar herramientas relevantes para desarrollar su empresa.
+            <strong class="font-semibold text-white">Ampliar su presencia digital</strong>
+            es una de las perspectivas de crecimiento más sólidas. Al ofrecer tu negocio en el entorno online, tienes la oportunidad de demostrar un producto o servicio competitivo y de calidad ante una audiencia mucho mayor.
+          </p>
+          <p>
+            Hoy, cualquier negocio que quiera crecer debe ser comprensible y accesible para sus clientes en el mundo digital. Esto significa que el trabajo tecnológico debe adaptarse al formato y a las necesidades reales de cada empresa, sin complicaciones.
+          </p>
+          <p>
+            Una ventaja importante al construir una nueva alianza es
+            <strong class="font-semibold text-white">contar con un portafolio completo de herramientas</strong>,
+            experiencia en el área y una comunicación cercana, lo que facilita el trabajo para ambas partes.
+          </p>
+          <p>
+            Componentes importantes para construir una hoja de ruta digital son:
+            <strong class="font-semibold text-white">recursos financieros y humanos adecuados, además de herramientas para automatizar y escalar la operación.</strong>
+          </p>
+          <a href="/#contacto" class="inline-flex min-h-11 items-center rounded-lg border border-white/40 px-5 py-2 text-sm text-white transition hover:bg-white hover:text-[#1B1F3B]">
+            Hablemos de tu proyecto
+          </a>
+        </div>
+      </div>
     </div>
-</section>
+  </section>
+  <Footer />
+</BaseLayout>

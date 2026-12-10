@@ -1,26 +1,22 @@
 ---
 import "../styles/global.css";
+const { title = "SEFERIUM — OPEN YOUR SOFTWARE", description = "Diseño y desarrollo de soluciones tecnológicas para impulsar tu negocio." } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-
-		<link rel="icon" type="image/svg+xml" href="/SeferiumLogoIcon.svg" />
-
-		<link
-			href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600&display=swap"
-			rel="stylesheet"
-		/>
-
-		<title>SEFERIUM — OPEN YOUR SOFTWARE</title>
-	</head>
-
-	<body class="font-roboto bg-white text-gray-900">
-		<main>
-			<slot />
-		</main>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1B1F3B" />
+    <link rel="icon" type="image/svg+xml" href="/SeferiumLogoIcon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-white font-sans text-gray-900 antialiased">
+    <main><slot /></main>
+  </body>
 </html>
